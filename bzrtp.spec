@@ -33,8 +33,6 @@ BuildOption:	-DENABLE_PQCRYPTO:BOOL==%{?with_pqcrypto:ON}%{?!with_pqcrypto:OFF}
 BuildOption:	-DENABLE_UNIT_TESTS:BOOL=%{?with_unit_tests:ON}%{?!with_unit_tests:OFF}
 
 %patchlist
-bzrtp-5.3.6-cmake-install-pkgconfig-pc-file.patch
-bzrtp-5.3.6-cmake-config-location.patch
 %if ! %{with unit_tests_install}
 bzrtp-5.4.50-dont-install-tester.patch
 %endif
