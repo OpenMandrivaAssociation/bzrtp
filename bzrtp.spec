@@ -2,8 +2,8 @@
 %define libname %mklibname %{name}
 %define devname %mklibname %{name} -d
 
-# exclude unwanted cmake requires
-%global __provides_exclude_from ^%{_datadir}/cmake/.*/Find.*cmake$
+# The Find module is a helper script, not a packaged cmake config.
+%global __provides_exclude_from ^%{_datadir}/.*/Find.*cmake$
 
 %bcond pqcrypto			1
 %bcond strict			1
@@ -28,7 +28,6 @@ BuildRequires:	pkgconfig(sqlite3)
 
 BuildSystem:	cmake
 BuildOption:	-DENABLE_STATIC:BOOL=%{?with_static:ON}%{?!with_static:OFF}
-BuildOption:	-DCONFIG_PACKAGE_LOCATION:PATH=%{_libdir}/cmake/%{name}
 BuildOption:	-DENABLE_PQCRYPTO:BOOL==%{?with_pqcrypto:ON}%{?!with_pqcrypto:OFF}
 BuildOption:	-DENABLE_UNIT_TESTS:BOOL=%{?with_unit_tests:ON}%{?!with_unit_tests:OFF}
 
@@ -69,7 +68,7 @@ on many platforms including x86 and ARM processors.
 %package -n	%{devname}
 Summary:	Development files for %{name}rem
 Group:		Development/C
-Requires:	%{libname} = %{version}-%{release}
+Requires:	%{libname} = %{EVRD}
 Provides:	bzrtp-devel = %{version}-%{release}
 Requires:	pkgconfig(libxml-2.0)
 
@@ -79,8 +78,8 @@ This package contains development files for %{name}
 %files -n %{devname}
 %{_includedir}/%{name}/
 %{_libdir}/lib%{name}.so
-%{_libdir}/pkgconfig/lib%{name}.pc
-%{_datadir}/cmake/BZRTP
+# 5.4.130 installs BZRTPConfig.cmake here and no longer ships a .pc file.
+%{_datadir}/BZRTP/
 
 #---------------------------------------------------------------------------
 
